@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>WARNING - SYSTEM ALERT</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 30px;
+      background-color: #000000;
+      color: #00ff41;
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .warning-banner {
+      color: #ff2a2a;
+      border: 2px solid #ff2a2a;
+      padding: 12px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    #terminal {
+      font-size: 16px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      direction: ltr;
+      text-align: left;
+    }
+    .progress-container {
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid #00ff41;
+      height: 24px;
+      margin-top: 25px;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background-color: #00ff41;
+      transition: width 0.2s;
+    }
+    #prank-reveal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0a0a0a;
+      color: white;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    #prank-reveal h1 {
+      font-size: 46px;
+      color: #00ff88;
+      margin-bottom: 10px;
+    }
+    #prank-reveal p {
+      font-size: 22px;
+      color: #e2e8f0;
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px 24px;
+      font-size: 18px;
+      background-color: #00ff88;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="warning-banner">تحذير امني ممنوع الخروج من الموقع .... - SYSTEM BREACH DETECTED ⚠️</div>
+  <div id="terminal"></div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="prank-reveal">
+    <h1>للرشق مجانا اضغط في الاسفل على كلمه هنا.......</h1>
+    <p>موقع رشق مجاني</p>
+    <p style="font-size: 16px; color: #94a3b8;">(مجاني بالكامل )</p>
+    <button onclick="location.reload()">هنا...</button>
+  </div>
+
+  <script>
+    const lines = [
+      "[+] Connecting to remote host...",
+      "[+] Bypassing firewall rules... OK",
+      "[+] Accessing local browser history...",
+      "[!] WARNING: Unauthorized connection detected!",
+      "[+] Reading saved files... 142 items found",
+      "[+] Preparing data upload to external server..."
+    ];
+
+    const terminal = document.getElementById("terminal");
+    const progressContainer = document.getElementById("progressContainer");
+    const progressBar = document.getElementById("progressBar");
+    const reveal = document.getElementById("prank-reveal");
+
+    let lineIndex = 0;
+
+    function typeLine() {
+      if (lineIndex < lines.length) {
+        terminal.textContent += lines[lineIndex] + "\n";
+        lineIndex++;
+        setTimeout(typeLine, 700);
+      } else {
+        startProgress();
+      }
+    }
+
+    function startProgress() {
+      progressContainer.style.display = "block";
+      let width = 0;
+      const interval = setInterval(() => {
+        width += 4;
+        progressBar.style.width = width + "%";
+        if (width >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            reveal.style.display = "flex";
+          }, 500);
+        }
+      }, 150);
+    }
+
+    typeLine();
+  </script>
+</body>
+</html>
